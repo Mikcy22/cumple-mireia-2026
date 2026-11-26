@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz cumpleaños, Mireia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&family=Caveat:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: tierna, cercana, con humor; una carta de mejor amigo, no un anuncio.
+IDEA: un álbum de recortes: polaroids pegadas con celo junto a una carta escrita a mano.
+PICTURE: collage de polaroids inclinadas sobre lila, con flores dibujadas (le encantan).
+COLOUR and TYPE: lila (su jersey, la luz del cine) dominante, papel blanco, cereza de su esmalte como acento; Fleur De Leah para su nombre, Caveat para notas, Newsreader para la carta.
+LAYOUT: portada a sangre con nombre + collage; carta en una columna con fotos intercaladas; cierre lila.
+*/
+:root{color-scheme:light dark;
+  --lila:light-dark(#cdb8ec,#2a1d3d);
+  --lila2:light-dark(#b89ce3,#3a2954);
+  --paper:light-dark(#ffffff,#1d1626);
+  --ink:light-dark(#2b1a33,#f1e8f7);
+  --soft:light-dark(#6b5577,#bfaecb);
+  --cherry:light-dark(#9b1d42,#ff7aa2);
+  --tape:light-dark(rgba(255,236,170,.75),rgba(255,226,140,.35));
+  --pol:light-dark(#fff,#f4eefa);
+  --shadow:light-dark(rgba(60,30,80,.22),rgba(0,0,0,.55))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 "Newsreader",Georgia,serif;overflow-x:clip}
+img{display:block;max-width:100%}
+
+/* Portada */
+.hero{background:var(--lila);position:relative;overflow:hidden;padding:clamp(28px,5vw,72px) max(5vw,16px) clamp(48px,7vw,96px)}
+.hero-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center;position:relative;z-index:1}
+.kicker{font:700 clamp(22px,2.6vw,30px)/1.1 "Caveat",cursive;color:var(--cherry);margin:0 0 4px}
+h1{margin:0;font:400 clamp(84px,14vw,190px)/.9 "Fleur De Leah",cursive;color:var(--ink);letter-spacing:-.01em}
+.sub{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:30ch;margin:18px 0 26px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--cherry);color:var(--paper);font:700 22px "Caveat",cursive;text-decoration:none;box-shadow:0 6px 18px var(--shadow)}
+.btn:focus-visible,.pol:focus-visible,.close:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.collage{position:relative;height:clamp(420px,52vw,640px)}
+.collage .pol{position:absolute;width:clamp(140px,17vw,220px)}
+.collage .p1{left:0;top:2%;--r:-7deg}
+.collage .p2{left:36%;top:0;--r:4deg;z-index:2;width:clamp(150px,18vw,230px)}
+.collage .p3{right:0;top:50%;--r:6deg;z-index:3;width:clamp(200px,25vw,320px)}
+.collage .p4{left:8%;bottom:0;--r:-3deg;z-index:2;width:clamp(130px,15vw,200px)}
+.flowers{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.9}
+
+/* Polaroid */
+.pol{background:var(--pol);padding:10px 10px 0;border:0;margin:0;cursor:zoom-in;box-shadow:0 10px 26px var(--shadow);transform:rotate(var(--r,0deg));transition:transform .4s ease;position:relative;display:block;text-align:center}
+.pol:hover{transform:rotate(0deg) scale(1.02)}
+.pol img{width:100%;aspect-ratio:var(--ar,4/5);object-fit:cover;background:#ddd}
+.pol figcaption,.pol span{display:block;font:500 clamp(18px,2vw,22px)/1.15 "Caveat",cursive;color:#2b1a33;padding:9px 4px 12px}
+.pol::before{content:"";position:absolute;top:-12px;left:50%;width:86px;height:26px;background:var(--tape);transform:translateX(-50%) rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+/* Carta */
+.letter{max-width:1080px;margin:0 auto;padding:clamp(40px,6vw,88px) max(5vw,18px)}
+.letter p,.letter ul{max-width:640px;margin:0 auto 1.15em}
+.letter .open{font:400 clamp(48px,6vw,68px)/1 "Fleur De Leah",cursive;color:var(--cherry);margin-bottom:.4em}
+.letter ul{padding-left:1.2em}
+.letter li{margin:.35em 0;padding-left:.3em}
+.letter li::marker{content:"♥  ";color:var(--cherry);font-size:.8em}
+.row{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:clamp(18px,3vw,40px);max-width:860px;margin:clamp(36px,5vw,64px) auto}
+.row.one{max-width:380px}
+.row.wide{max-width:620px}
+.big{max-width:640px;margin:clamp(36px,5vw,60px) auto;text-align:center;padding:30px 20px;border-top:2px dashed var(--lila2);border-bottom:2px dashed var(--lila2)}
+.big b{display:block;font:700 clamp(64px,11vw,120px)/1 "Caveat",cursive;color:var(--cherry)}
+.big span{font-size:18px;color:var(--soft)}
+.reveal{opacity:0;translate:0 26px;transition:opacity .8s ease,translate .8s ease}
+.reveal.in{opacity:1;translate:0 0}
+
+/* Cierre */
+.end{background:var(--lila);text-align:center;padding:clamp(56px,8vw,110px) max(5vw,18px) clamp(40px,5vw,64px);position:relative;overflow:hidden}
+.end h2{margin:0;font:400 clamp(60px,10vw,130px)/1 "Fleur De Leah",cursive;color:var(--ink);text-wrap:balance}
+.end p{margin:18px auto 0;font:500 clamp(22px,2.4vw,28px)/1.3 "Caveat",cursive;color:var(--cherry)}
+.end small{display:block;margin-top:40px;font-size:14px;color:var(--soft)}
+
+/* Ampliar foto */
+.lb{position:fixed;inset:0;background:rgba(20,10,28,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.lb.on{display:flex}
+.lb img{max-height:82vh;max-width:min(92vw,900px);width:auto;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font:500 24px "Caveat",cursive;margin:0;padding:0 16px}
+.close{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#2b1a33;font:700 26px/1 system-ui;cursor:pointer}
+
+@media(max-width:820px){
+  .hero-in{grid-template-columns:minmax(0,1fr)}
+  .collage{height:clamp(480px,136vw,680px)}
+  .flowers{opacity:.45}
+  .collage .pol{width:clamp(120px,38vw,220px)}
+  .collage .p2{width:clamp(130px,40vw,230px);left:auto;right:2%}
+  .collage .p3{width:clamp(170px,54vw,300px);top:47%}
+  .collage .p4{width:clamp(115px,34vw,200px);left:2%}
+}
+@media(max-width:560px){
+  body{font-size:16.5px}
+  .row{--n:1!important;max-width:330px}
+  .row .pol:nth-child(2){margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;translate:none;transition:none}.pol{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="flowers" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <g id="fl"><g fill="currentColor"><ellipse cx="0" cy="-22" rx="11" ry="20"/><ellipse cx="0" cy="-22" rx="11" ry="20" transform="rotate(72)"/><ellipse cx="0" cy="-22" rx="11" ry="20" transform="rotate(144)"/><ellipse cx="0" cy="-22" rx="11" ry="20" transform="rotate(216)"/><ellipse cx="0" cy="-22" rx="11" ry="20" transform="rotate(288)"/></g><circle r="9" fill="#f6c453"/></g>
+    </defs>
+    <g style="color:var(--lila2)">
+      <use href="#fl" transform="translate(60 90) scale(1.3)"/>
+      <use href="#fl" transform="translate(520 640) scale(1.7) rotate(20)"/>
+      <use href="#fl" transform="translate(1150 80) scale(1.1) rotate(40)"/>
+      <use href="#fl" transform="translate(1110 620) scale(1.5)"/>
+      <use href="#fl" transform="translate(40 560) scale(.8) rotate(10)"/>
+    </g>
+    <g style="color:var(--cherry)" opacity=".55">
+      <use href="#fl" transform="translate(470 70) scale(.6)"/>
+      <use href="#fl" transform="translate(240 660) scale(.7) rotate(30)"/>
+    </g>
+  </svg>
+  <div class="hero-in">
+    <div>
+      <p class="kicker">Para mi pata xhula favorita</p>
+      <h1>Mireia</h1>
+      <p class="sub">Una carta, unas cuantas fotos y 42.000 mensajes de motivos. Feliz cumpleaños.</p>
+      <a class="btn" href="#carta">Leer la carta ↓</a>
+    </div>
+    <div class="collage">
+      <button class="pol p1" style="--ar:4/5" data-cap="Fila A, butacas 4 y 5"><img src="fotos/cine-2.jpg" alt="Mireia y Micky en el cine"><span>Fila A, butacas 4 y 5</span></button>
+      <button class="pol p2" style="--ar:4/5" data-cap="Si nos hubiéramos conocido de pequeños"><img src="fotos/pequenos.jpg" alt="Dos niños abrazados"><span>Versión mini</span></button>
+      <button class="pol p3" style="--ar:16/10" data-cap="Futuros compañeros de piso (nos mataríamos)"><img src="fotos/sofa.jpg" alt="Mireia y Micky en el sofá"><span>Futuros compis de piso</span></button>
+      <button class="pol p4" style="--ar:4/5" data-cap="Ni una cara. Muy nuestro."><img src="fotos/sushi-mireia.jpg" alt="Mireia detrás de una pieza de sushi"><span>21 de noviembre</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="letter" id="carta">
+  <p class="open">Mireia.</p>
+
+  <p>Ya sé que hace nada te solté un discurso, pero este es el de verdad, el de TU día. Así que ponte cómoda, coge algo de picar y te aguantas, que va para largo.</p>
+
+  <div class="big reveal"><b>42.000</b><span>mensajes desde febrero. Y los que faltan.</span></div>
+
+  <p>Solo desde febrero llevamos más de 42.000 mensajes. Cuarenta y dos mil. Audios eternos que escucho a 1,5x (no te enfades), stickers a horas indecentes, "JAJSJSJSJS" infinitos, chismes que no le contamos a nadie más, debates absurdos que no llevan a ningún sitio… Y te juro que no cambiaría ni uno. Ni siquiera los de "tú", "ayuda", "estoy eligiendo gafas" mientras yo estaba mimiendo. Perdón otra vez. Que conste que las negras eran las buenas y que yo tenía razón, como siempre.</p>
+
+  <p>Desde el principio ya eras tú. Al poco de empezar a hablar ya me estabas mandando ofertas de trabajo de InfoJobs por si me interesaban. También me echabas la bronca por si sudaba en el gym y luego me ponía en una corriente, como si fueras mi madre. Ahí ya debería haberme dado cuenta de que me había tocado una amiga de las que no se encuentran dos veces.</p>
+
+  <div class="row one reveal">
+    <button class="pol" style="--r:-3deg;--ar:4/5" data-cap="Prueba de que contigo no hay día serio"><img src="fotos/bigotes.jpg" alt="Micky con bigotes pintados en la cara"><span>Contigo no hay día serio</span></button>
+  </div>
+
+  <p>Hay una noche que no se me olvida. Aquella de febrero, a las tantas, cuando me contaste de golpe todo lo que te pesaba. Y era mucho, Mireia. Muchísimo para una sola persona. Al día siguiente me dijiste que sabías que me tenías para poder contármelo. Pues quiero que sepas que eso sigue en pie y va a seguir. A las tres de la tarde o a las cuatro de la mañana, por algo serio o por cualquier tontería. Aquí estoy.</p>
+
+  <p>Y cuando el que estaba hundido era yo, fuiste tú la que me escribió que no estaba solo y que creías en mí. Igual ni te acuerdas, pero yo sí. No sabes la de veces que me he agarrado a esas palabras en días malos. Hay gente que te dice que te quiere, y luego estás tú, que lo demuestras sin hacer ruido.</p>
+
+  <p>Un día de verano me dijiste que era el mejor amigo que podías tener, "te lo prometo". Otro día, que ya me tenías como bestie. Y yo, que soy un octogenario sentimental, me lo guardé todo. Ahora te lo devuelvo: eres la mejor amiga que podría tener. Te lo prometo yo también, y yo cumplo mis promesas.</p>
+
+  <div class="row reveal">
+    <button class="pol" style="--r:-4deg;--ar:9/16" data-cap="Cine, luces moradas y cara de interesante"><img src="fotos/cine-1.jpg" alt="Selfie en el cine"><span>Modo cine</span></button>
+    <button class="pol" style="--r:3deg;--ar:9/16;margin-top:28px" data-cap="La misma foto, pero tú más payasa"><img src="fotos/cine-3.jpg" alt="Otro selfie en el cine"><span>Toma dos</span></button>
+  </div>
+
+  <p>Este año te ha pedido muchísimo. Buses entre Úbeda y Jaén que no se acaban nunca, prácticas por la mañana, clases hasta las nueve de la noche, comer corriendo, cuidar de los tuyos cuando hacía falta, cambios en casa que no elegiste… Y aun así has seguido para delante. Y encima eres tan exigente contigo misma que te enfadas por sacar un 9 en vez de un 10. Lo más increíble es que sigues siendo la que más se ríe y la que más se preocupa por los demás.</p>
+
+  <p>Sin ir más lejos, esta misma noche. Tú con tu propio coraje encima, y aun así lo primero fue preguntarme qué tal el trabajo y decirme "jo, corazón" cuando te conté lo del pleno. Siempre preguntas "¿y tú qué tal?" aunque estés reventada. Eso no lo tiene cualquiera.</p>
+
+  <p>Y como a veces la gente no dice las cosas en voz alta, te las digo yo: lo estás haciendo muy bien. Mejor de lo que tú te crees. Mereces que te lo recuerden más a menudo, así que considérate avisada: pienso ser pesado con eso.</p>
+
+  <p>Así que hoy no dejes que nadie te robe ni un minuto. Ni gente del pasado, ni casualidades en la puerta de casa, ni timings de mierda. Tu cumpleaños es tuyo y de nadie más. Y si alguien lo intenta, ya sabes: me planto en Úbeda en cero coma y te arrastro de los pelos por toda la ciudad hasta que te rías. Capichi?</p>
+
+  <p>El otro día, entre el sushi, el taco y todo lo que caminamos, me di cuenta de que se nos olvidó lo más importante: una foto juntos. De las de verdad, no de coña, que luego somos viejos y seniles y no tendremos recuerdos.</p>
+
+  <div class="row reveal">
+    <button class="pol" style="--r:-5deg;--ar:3/4" data-cap="La foto de coña número 1"><img src="fotos/sushi-micky.jpg" alt="Micky detrás de una pieza de sushi"><span>Prueba A: de coña</span></button>
+    <button class="pol" style="--r:4deg;--ar:3/4;margin-top:24px" data-cap="La foto de coña número 2"><img src="fotos/sushi-mireia.jpg" alt="Mireia detrás de una pieza de sushi"><span>Prueba B: también de coña</span></button>
+  </div>
+
+  <p>Así que tengo unas cuantas promesas para este nuevo año tuyo:</p>
+  <ul>
+    <li>Una foto juntos, de las bonitas. Y otra de las feas, para chantajearte.</li>
+    <li>La revancha en los bolos, que vas a volver a perder (lo siento, alguien te lo tenía que decir).</li>
+    <li>Más sushi, aunque al nutri le dé un infarto.</li>
+    <li>Contestar más rápido cuando estés eligiendo gafas. O lo que sea.</li>
+    <li>Y seguir aquí: para las risas, para los bajones, para los audios de dos minutos y medio y para todo lo que venga.</li>
+  </ul>
+
+  <div class="row reveal">
+    <button class="pol" style="--r:3deg;--ar:4/5" data-cap="Squid Park: escenario de tu próxima derrota"><img src="fotos/bolos-squid.jpg" alt="Cartel de neón de Squid Park, bolera"><span>Escenario de tu derrota</span></button>
+    <button class="pol" style="--r:-4deg;--ar:3/4;margin-top:30px" data-cap="Zapatos alquilados, rivalidad muy seria"><img src="fotos/bolos-zapatos.jpg" alt="Dos pares de zapatos de bolos frente a frente"><span>Rivalidad muy seria</span></button>
+  </div>
+
+  <p>Una vez te dije que seríamos buenos compañeros de piso. Lo sigo pensando, aunque tú me echarías ketchup en todo y yo me acostaría a las diez como el abuelo que soy. Seguramente nos mataríamos, pero nos reiríamos muchísimo.</p>
+
+  <div class="row wide reveal" style="--n:1">
+    <button class="pol" style="--r:-2deg;--ar:16/9" data-cap="Compañeros de piso en pruebas"><img src="fotos/sofa.jpg" alt="Mireia y Micky en el sofá"><span>Compañeros de piso en pruebas</span></button>
+  </div>
+
+  <p>Te deseo un año más tranquilo. Que pese menos y te dé muchas más alegrías. Que todo lo que estás sembrando con tanto esfuerzo empiece a dar frutos. Que tu familia esté bien y con salud. Que la gente que te quiere te cuide como tú cuidas a todos. Y que nunca, nunca, te olvides de lo increíble que eres, aunque sea un martes cualquiera y estés en el bus muerta de hambre y con el casco en la boca.</p>
+
+  <div class="row one reveal">
+    <button class="pol" style="--r:3deg;--ar:4/5" data-cap="Mi hermana de otra madre"><img src="fotos/cine-2.jpg" alt="Mireia y Micky en el cine"><span>Tú y yo</span></button>
+  </div>
+
+  <p>Gracias por aparecer, por quedarte y por hacer que hasta los días más grises tengan algún "JAJAJSJS" por el medio. Gracias por ser tan fuerte, tan escandalosa, tan cabezota, tan exagerada, tan buena y tan tú.</p>
+
+  <p>Te quiero con locura, pata xhula. Hoy, mañana y los 42.000 mensajes que vengan (y los otros 42.000 después).</p>
+</main>
+
+<footer class="end">
+  <h2>Feliz cumpleaños, Mireia</h2>
+  <p>Te quiere, Micky</p>
+  <small>Toca cualquier foto para verla en grande.</small>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="close" id="lbx" aria-label="Cerrar">×</button>
+  <img id="lbi" alt="">
+  <p id="lbc"></p>
+</div>
+
+<script>
+{
+  const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc'),lbx=document.getElementById('lbx');
+  let last=null;
+  const close=()=>{lb.classList.remove('on');if(last)last.focus()};
+  document.querySelectorAll('.pol').forEach(b=>b.addEventListener('click',()=>{
+    const im=b.querySelector('img');last=b;
+    lbi.src=im.src;lbi.alt=im.alt;lbc.textContent=b.dataset.cap||'';
+    lb.classList.add('on');lbx.focus();
+  }));
+  lbx.addEventListener('click',close);
+  lb.addEventListener('click',e=>{if(e.target===lb)close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))close()});
+  const els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.15});
+    els.forEach(el=>io.observe(el));
+  }else els.forEach(el=>el.classList.add('in'));
+}
+</script>
+</body>
+</html>
